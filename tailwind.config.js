@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Two light page shades
-        ink: "#F3F6FA", // primary light (cool mist)
-        panel: "#E4EBF4", // secondary light (soft slate)
-        panel2: "#D8E1ED", // nested surfaces
-        hairline: "#C3CEDC",
-        hairline2: "#A8B6C9",
-        fg: "#0F1B2D",
-        muted: "#4F6078",
-        dim: "#7A8BA0",
-        signal: "#D97706",
-        stream: "#0F766E",
-        danger: "#DC2626",
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        panel: "rgb(var(--color-panel) / <alpha-value>)",
+        panel2: "rgb(var(--color-panel2) / <alpha-value>)",
+        hairline: "rgb(var(--color-hairline) / <alpha-value>)",
+        hairline2: "rgb(var(--color-hairline2) / <alpha-value>)",
+        fg: "rgb(var(--color-fg) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
+        dim: "rgb(var(--color-dim) / <alpha-value>)",
+        signal: "rgb(var(--color-signal) / <alpha-value>)",
+        stream: "rgb(var(--color-stream) / <alpha-value>)",
+        danger: "rgb(var(--color-danger) / <alpha-value>)",
+        "on-signal": "rgb(var(--color-on-signal) / <alpha-value>)",
       },
       fontFamily: {
         display: ["'Space Grotesk'", "sans-serif"],
@@ -23,9 +23,7 @@ export default {
         body: ["'Inter'", "sans-serif"],
       },
       backgroundImage: {
-        grid: "linear-gradient(rgba(15,27,45,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,27,45,0.045) 1px, transparent 1px)",
-        "page-wash":
-          "linear-gradient(165deg, #F3F6FA 0%, #F3F6FA 42%, #E4EBF4 42%, #E4EBF4 100%)",
+        grid: "var(--bg-grid)",
       },
       backgroundSize: {
         grid: "36px 36px",

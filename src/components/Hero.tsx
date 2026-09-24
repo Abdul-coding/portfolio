@@ -24,7 +24,7 @@ export default function Hero() {
                 alt={profile.name}
                 width={128}
                 height={128}
-                className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover shrink-0 border-2 border-stream shadow-[0_0_24px_rgba(15,118,110,0.25)]"
+                className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover shrink-0 border-2 border-stream photo-glow"
               />
             </div>
             <p className="text-muted text-base sm:text-lg max-w-xl leading-relaxed mb-9">
@@ -33,7 +33,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 bg-signal text-fg font-mono text-sm font-medium px-5 py-3 rounded hover:bg-[#e89b2d] transition-colors visible-focus"
+                className="inline-flex items-center gap-2 bg-signal text-on-signal font-mono text-sm font-medium px-5 py-3 rounded hover:bg-signal/85 transition-colors visible-focus"
               >
                 view key projects
               </a>

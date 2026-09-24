@@ -2,33 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Light theme (default) ── */
+:root,
+[data-theme="light"] {
+  --color-ink: 243 246 250;
+  --color-panel: 228 235 244;
+  --color-panel2: 216 225 237;
+  --color-hairline: 195 206 220;
+  --color-hairline2: 168 182 201;
+  --color-fg: 15 27 45;
+  --color-muted: 79 96 120;
+  --color-dim: 122 139 160;
+  --color-signal: 217 119 6;
+  --color-stream: 15 118 110;
+  --color-danger: 220 38 38;
+  --color-on-signal: 15 27 45;
+  --bg-grid: linear-gradient(rgba(15, 27, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 27, 45, 0.045) 1px, transparent 1px);
+  --selection-fg: 243 246 250;
+  --network-teal: #0f766e;
+  --network-amber: #d97706;
+  --network-muted: #4f6078;
+  --network-label: #0f1b2d;
+  --network-opacity: 0.45;
+  --photo-glow: 0 0 24px rgba(15, 118, 110, 0.25);
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --color-ink: 10 15 26;
+  --color-panel: 17 24 38;
+  --color-panel2: 13 20 32;
+  --color-hairline: 34 48 74;
+  --color-hairline2: 26 36 54;
+  --color-fg: 237 241 247;
+  --color-muted: 133 146 166;
+  --color-dim: 91 106 130;
+  --color-signal: 255 180 84;
+  --color-stream: 94 234 212;
+  --color-danger: 255 107 107;
+  --color-on-signal: 10 15 26;
+  --bg-grid: linear-gradient(rgba(237, 241, 247, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 241, 247, 0.035) 1px, transparent 1px);
+  --selection-fg: 10 15 26;
+  --network-teal: #2d7a62;
+  --network-amber: #e85d04;
+  --network-muted: #5b6a82;
+  --network-label: #edf1f7;
+  --network-opacity: 0.7;
+  --photo-glow: 0 0 28px rgba(94, 234, 212, 0.4);
+}
+
 * {
   scroll-behavior: smooth;
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  background-color: rgb(var(--color-ink));
+  color: rgb(var(--color-fg));
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
-  background: #d97706;
-  color: #f3f6fa;
+  background: rgb(var(--color-signal));
+  color: rgb(var(--selection-fg));
 }
 
-/* Custom scrollbar to match the light systems feel */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3f6fa;
+  background: rgb(var(--color-ink));
 }
 ::-webkit-scrollbar-thumb {
-  background: #c3cedc;
+  background: rgb(var(--color-hairline));
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8b6c9;
+  background: rgb(var(--color-hairline2));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,12 +104,15 @@ body {
 }
 
 .visible-focus:focus-visible {
-  outline: 2px solid #d97706;
+  outline: 2px solid rgb(var(--color-signal));
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Background network: dashed flowing edges + pulsing nodes */
+.bg-network {
+  opacity: var(--network-opacity);
+}
+
 .bg-network svg {
   width: 100%;
   height: 100%;
@@ -89,4 +153,8 @@ body {
 .bg-network .flow {
   stroke-dasharray: 6 10;
   animation: dash-flow 2.4s linear infinite;
+}
+
+.photo-glow {
+  box-shadow: var(--photo-glow);
 }

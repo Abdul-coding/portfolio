@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data";
 import ResumeButton from "./ResumeButton";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#experience", label: "experience" },
@@ -43,6 +44,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <ResumeButton variant="nav" label="resume" />
           <a
             href={`mailto:${profile.email}`}
