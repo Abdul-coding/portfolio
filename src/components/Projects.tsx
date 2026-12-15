@@ -1,89 +1,93 @@
-import { useState } from "react";
+import { Fragment, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { projects } from "../data";
-import Section from "./Section";
+
+const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Projects() {
-  const [open, setOpen] = useState<string | null>(projects[0]?.name ?? null);
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const project = projects[selected];
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const last = projects.length - 1;
+    const next = {
+      ArrowDown: selected === last ? 0 : selected + 1,
+      ArrowUp: selected === 0 ? last : selected - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setSelected(next);
+    tabs.current[next]?.focus();
+  };
 
   return (
-    <Section id="projects" eyebrow="02 · key projects" title="Platforms shipped to production">
-      <div className="space-y-4">
-        {projects.map((p) => {
-          const isOpen = open === p.name;
-          return (
-            <div
+    <section id="projects" className="projects">
+      <h2 data-reveal>Platforms shipped to production</h2>
+      <div className="projects-grid" data-reveal>
+        <div className="tabs" role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={onKeyDown}>
+          {projects.map((p, i) => (
+            <button
               key={p.name}
-              className="rounded-lg border border-hairline bg-panel overflow-hidden transition-colors hover:border-hairline2"
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`project-tab-${i}`}
+              aria-selected={i === selected}
+              aria-controls="project-panel"
+              tabIndex={i === selected ? 0 : -1}
+              className="tab"
+              style={{ "--color": p.color } as CSSProperties}
+              onClick={() => setSelected(i)}
             >
-              <button
-                onClick={() => setOpen(isOpen ? null : p.name)}
-                aria-expanded={isOpen}
-                className="w-full flex items-center gap-5 text-left px-5 sm:px-7 py-5 visible-focus"
-              >
-                <span className="font-mono text-xs text-dim w-6 shrink-0">
-                  {String(projects.indexOf(p) + 1).padStart(2, "0")}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-baseline gap-3 flex-wrap">
-                    <h3 className="font-display text-lg sm:text-xl text-fg">
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="hover:text-stream underline-offset-4 hover:underline visible-focus rounded-sm"
-                      >
-                        {p.name}
-                      </a>
-                    </h3>
-                    <span className="text-muted text-sm">{p.subtitle}</span>
-                  </div>
-                </div>
-                <div className="hidden sm:block text-right shrink-0 mr-2">
-                  <div className="font-display text-lg text-signal">{p.stat.value}</div>
-                  <div className="font-mono text-[10px] text-dim uppercase tracking-wide">{p.stat.label}</div>
-                </div>
-                <span
-                  className={`font-mono text-signal text-lg transition-transform shrink-0 ${
-                    isOpen ? "rotate-45" : ""
-                  }`}
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </button>
+              <b>{p.name}</b>
+              <span>{p.subtitle}</span>
+            </button>
+          ))}
+        </div>
 
-              <div
-                className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-5 sm:px-7 pb-6 pl-[3.25rem] sm:pl-[3.75rem]">
-                    <ul className="space-y-3 mb-5">
-                      {p.bullets.map((b, i) => (
-                        <li key={i} className="text-muted text-[15px] leading-relaxed">
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-2">
-                      {p.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[11px] text-stream border border-hairline rounded-full px-2.5 py-1"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        {/* The key restarts the entrance animation for each project. */}
+        <div
+          key={project.name}
+          id="project-panel"
+          role="tabpanel"
+          aria-labelledby={`project-tab-${selected}`}
+          className="project"
+          style={{ "--color": project.color } as CSSProperties}
+        >
+          <div className="project-head" style={delay(0)}>
+            <p>
+              <b>{project.stat.value}</b>
+              <span>{project.stat.label}</span>
+            </p>
+            <a className="btn" href={project.url} target="_blank" rel="noreferrer">
+              Visit {project.name}
+            </a>
+          </div>
+          <div className="flow" role="img" aria-label={`How it flows: ${project.flow.join(", then ")}`} style={delay(1)}>
+            {project.flow.map((step, i) => (
+              <Fragment key={step}>
+                {i > 0 && <div className="wire" />}
+                <div className="step">{step}</div>
+              </Fragment>
+            ))}
+          </div>
+          <ul style={delay(2)}>
+            {project.bullets.map((b) => (
+              <li key={b.text}>
+                {b.lead && <strong>{b.lead} </strong>}
+                {b.text}
+              </li>
+            ))}
+          </ul>
+          <p className="tags" style={delay(3)}>
+            {project.tags.join(", ")}
+          </p>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

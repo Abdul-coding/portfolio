@@ -4,7 +4,9 @@ A single-page portfolio built from Abdul Rahman's resume: React + TypeScript + T
 
 ## Design direction
 
-Backend/systems aesthetic: an ink-navy canvas, a signature amber "signal" accent and a teal "stream" accent (nodding to caching and real-time streaming, both core to the resume), `Space Grotesk` for display type, `IBM Plex Mono` for data/labels, `Inter` for body copy. The hero's signature element is an animated request-trace panel that visualizes the exact caching pattern (single-flight cache-miss protection) described in the experience section.
+Deep claret, pink and tomato with heavy `Archivo` type. The hero demonstrates the claim it makes: visitors send traffic at the name, and it only stays standing while the single-flight cache lock is on.
+
+Colours for both themes are CSS variables at the top of `src/index.css`. Project card colours are set per project in `src/data.ts`; keep them deep, because the text on them is always light.
 
 ## Run it
 
@@ -68,13 +70,13 @@ Two things worth doing before you deploy:
 1. Replace the placeholder `linkedin` and `github` URLs in `src/data.ts` with your real profile links.
 2. Drop your resume PDF into `public/` and update `resumeFile` in `src/data.ts` if you want a "download resume" link (not wired into the UI yet — add a link using `profile.resumeFile` wherever you'd like it, e.g. in `Contact.tsx`).
 
-## Ambient background
+## Motion
 
-`src/components/BackgroundNetwork.tsx` is a canvas layer fixed behind the whole page: soft dots drift slowly and connect to their nearest neighbors with dashed lines, each carrying a small glowing pulse that travels along it — an ambient nod to the request/event traffic the resume is about. It respects `prefers-reduced-motion` (renders one static frame instead of animating) and re-sizes itself on window resize. Tune density via the `count` calculation near the top of the `setup()` function, and colors via the `DIM` / `SIGNAL` / `STREAM` constants at the top of the file.
+- `NameLetters.tsx`: the name drops in, leans away from the cursor, tips over when pressed, and falls under load.
+- `TrafficStream.tsx`: canvas simulation of requests, the lock and the database. It only runs while on screen.
+- `src/motion.ts`: scroll reveal (add `data-reveal` to an element) and the active menu item.
 
-## Section labels
-
-The "01 · experience" style labels above each section (`src/components/Section.tsx`) are now a bordered, tinted chip (`bg-signal/10 border border-signal/30`) in bold amber mono type, instead of plain small text — makes them read as section anchors at a glance while scrolling.
+With `prefers-reduced-motion` on, all of it is replaced by the finished, still state.
 
 ## Project structure
 
@@ -84,12 +86,13 @@ src/
   App.tsx              # page composition
   index.css            # tailwind + base styles
   components/
-    Nav.tsx
+    Nav.tsx            # header, scroll progress, phone menu
     Hero.tsx
-    TracePanel.tsx     # the animated cache-trace signature element
-    Section.tsx         # shared section header/wrapper
-    Experience.tsx
+    NameLetters.tsx
+    TrafficStream.tsx
+    Results.tsx        # headline numbers
     Projects.tsx
+    Experience.tsx
     Skills.tsx
     Education.tsx
     Contact.tsx
